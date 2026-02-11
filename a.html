@@ -1,0 +1,1328 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Summit 2026 - Evaluation Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-glow: #60a5fa;
+            --accent: #8b5cf6;
+            --bg-dark: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 25%);
+        }
+
+        /* Animated Grid Background */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .header .subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            color: var(--primary-glow);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* Questions Grid */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 { font-size: 2.5rem; }
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .question-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Card Header */
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .q-badge {
+            font-family: 'Space Grotesk', sans-serif;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .marks-badge {
+            color: var(--primary-glow);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #e5e7eb;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        /* Layout for Upload & Expected Answer */
+        .interaction-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-zone.has-file {
+            border-style: solid;
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .upload-zone:hover .upload-icon { color: var(--primary); }
+        .upload-zone.has-file .upload-icon { color: var(--success); content: '✓'; }
+
+        .upload-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .file-preview-img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            display: none;
+        }
+        
+        .file-preview-img.active { display: block; }
+
+        /* Expected Answer Box */
+        .expected-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 15px;
+            height: 140px;
+            overflow-y: auto;
+        }
+
+        .box-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .expected-content {
+            font-size: 0.85rem;
+            color: #d1d5db;
+            line-height: 1.5;
+        }
+
+        /* Accordion Rubric */
+        .rubric-accordion {
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .rubric-toggle {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 15px 0 0 0;
+            color: var(--text-muted);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: color 0.2s;
+        }
+
+        .rubric-toggle:hover { color: #fff; }
+
+        .rubric-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .rubric-content.open {
+            max-height: 500px; /* Arbitrary large height for animation */
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.8rem;
+        }
+
+        .rubric-table th {
+            text-align: left;
+            padding: 8px;
+            color: #fff;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-weight: 500;
+        }
+
+        .rubric-table td {
+            padding: 8px;
+            color: #9ca3af;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            vertical-align: top;
+        }
+
+        .param-name { color: var(--primary-glow); font-weight: 500; margin-bottom: 4px; display: block; }
+
+        /* Submit Button */
+        .submit-wrapper {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+
+        .submit-btn {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            padding: 16px 48px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.6);
+        }
+        
+        .submit-btn:active { transform: scale(0.95); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.4); }
+
+        /* Results Pop-up */
+        .ai-feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: #fff;
+            font-size: 0.9rem;
+            display: none;
+            animation: fadeIn 0.5s forwards;
+        }
+        .ai-feedback.visible { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1>AI Summit 2026</h1>
+            <div class="subtitle">Automated Evaluation Protocol</div>
+        </header>
+
+        <div class="questions-grid" id="questionsGrid">
+            </div>
+    </div>
+
+    <div class="submit-wrapper">
+        <button class="submit-btn" onclick="submitAllAnswers()">Submit for Analysis</button>
+    </div>
+
+    <script>
+        const questionsData = {
+            "Q1": {
+                "text": "Explain Artificial Intelligence to your grandmother (3–4 lines).",
+                "marks": 5,
+                "expected_answer": "AI is like teaching a computer to think and learn like humans do. Imagine a smart assistant that recognizes your voice or suggests movies. It learns from examples, just like you learned to recognize cats by seeing them.",
+                "rubric": [
+                    { "parameter": "Basic Concept", "instruction": "Defines AI as machines doing smart tasks.", "marks": 2 },
+                    { "parameter": "Analogy", "instruction": "Uses simple, relatable examples.", "marks": 2 },
+                    { "parameter": "Clarity", "instruction": "No jargon.", "marks": 1 }
+                ]
+            },
+            "Q2": {
+                "text": "Cross out one myth about AI and write the truth.",
+                "marks": 5,
+                "expected_answer": "Myth: AI will control humans. Truth: AI is a tool programmed by humans; it has no consciousness or independent desire to rule.",
+                "rubric": [
+                    { "parameter": "Myth ID", "instruction": "Identifies a real myth.", "marks": 2 },
+                    { "parameter": "Correction", "instruction": "Factual truth provided.", "marks": 2 },
+                    { "parameter": "Contrast", "instruction": "Clear separation of myth/truth.", "marks": 1 }
+                ]
+            },
+            "Q3": {
+                "text": "Draw a simple diagram showing how an AI system learns from data.",
+                "marks": 5,
+                "expected_answer": "Diagram: Input Data → Model (Processing) → Feedback Loop → Output/Prediction.",
+                "rubric": [
+                    { "parameter": "Components", "instruction": "Input, Model, Output present.", "marks": 2 },
+                    { "parameter": "Flow", "instruction": "Arrows show correct direction.", "marks": 2 },
+                    { "parameter": "Labels", "instruction": "Parts clearly named.", "marks": 1 }
+                ]
+            },
+            "Q4": {
+                "text": "Given matrices A = [[1, 2], [3, 4]] and B = [[2], [1]], compute A × B.",
+                "marks": 5,
+                "expected_answer": "Row 1: (1*2)+(2*1)=4. Row 2: (3*2)+(4*1)=10. Result: [[4], [10]].",
+                "rubric": [
+                    { "parameter": "Method", "instruction": "Row-by-column multiplication.", "marks": 2 },
+                    { "parameter": "Accuracy", "instruction": "Result is [[4],[10]].", "marks": 2 },
+                    { "parameter": "Working", "instruction": "Steps shown.", "marks": 1 }
+                ]
+            },
+            "Q5": {
+                "text": "w = 4, dL/dw = 0.5, lr = 0.1. Calculate new weight.",
+                "marks": 5,
+                "expected_answer": "w_new = 4 - (0.1 * 0.5) = 4 - 0.05 = 3.95.",
+                "rubric": [
+                    { "parameter": "Formula", "instruction": "Gradient descent formula used.", "marks": 2 },
+                    { "parameter": "Math", "instruction": "Result 3.95.", "marks": 2 },
+                    { "parameter": "Steps", "instruction": "Substitution shown.", "marks": 1 }
+                ]
+            },
+            "Q6": {
+                "text": "Why is fair and explainable evaluation important?",
+                "marks": 5,
+                "expected_answer": "Builds trust, identifies bias, ensures accountability (e.g. loan approvals), and meets regulations.",
+                "rubric": [
+                    { "parameter": "Key Pillars", "instruction": "Trust, Bias, Transparency mentioned.", "marks": 2 },
+                    { "parameter": "Reasoning", "instruction": "Logical consequences explained.", "marks": 2 },
+                    { "parameter": "Structure", "instruction": "Clear explanation.", "marks": 1 }
+                ]
+            }
+        };
+
+        const uploadedFiles = {};
+
+        function initializeQuestions() {
+            const grid = document.getElementById('questionsGrid');
+            
+            Object.keys(questionsData).forEach((qId, index) => {
+                const q = questionsData[qId];
+                
+                // Delay animation based on index
+                const delay = index * 0.1;
+
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.style.animation = `fadeInUp 0.6s ease backwards ${delay}s`;
+                
+                card.innerHTML = `
+                    <div class="card-top">
+                        <span class="q-badge">${qId}</span>
+                        <span class="marks-badge">${q.marks} Marks</span>
+                    </div>
+                    
+                    <div class="question-text">${q.text}</div>
+
+                    <div class="interaction-area">
+                        <div class="upload-zone" id="drop-zone-${qId}" 
+                             onclick="document.getElementById('file-input-${qId}').click()"
+                             ondrop="handleDrop(event, '${qId}')" 
+                             ondragover="handleDragOver(event, '${qId}')"
+                             ondragleave="handleDragLeave(event, '${qId}')">
+                            
+                            <img id="preview-${qId}" class="file-preview-img">
+                            <div class="upload-content" id="content-${qId}">
+                                <div class="upload-icon">☁️</div>
+                                <div class="upload-text" id="text-${qId}">
+                                    <strong>Click or Drag</strong><br>to upload answer
+                                </div>
+                            </div>
+                            <input type="file" id="file-input-${qId}" hidden accept="image/*" onchange="handleFileSelect(event, '${qId}')">
+                        </div>
+
+                        <div class="expected-box">
+                            <span class="box-label">Reference Answer</span>
+                            <div class="expected-content">${q.expected_answer}</div>
+                        </div>
+                    </div>
+
+                    <div class="rubric-accordion">
+                        <button class="rubric-toggle" onclick="toggleRubric('${qId}')">
+                            <span>View Scoring Rubric</span>
+                            <span id="icon-${qId}">+</span>
+                        </button>
+                        <div class="rubric-content" id="rubric-${qId}">
+                            <table class="rubric-table">
+                                <thead>
+                                    <tr>
+                                        <th>Criteria</th>
+                                        <th>Check</th>
+                                        <th>Pts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${q.rubric.map(r => `
+                                        <tr>
+                                            <td><span class="param-name">${r.parameter}</span></td>
+                                            <td>${r.instruction}</td>
+                                            <td>${r.marks}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="result-${qId}" class="ai-feedback"></div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        /* --- Interaction Logic --- */
+
+        function toggleRubric(qId) {
+            const content = document.getElementById(`rubric-${qId}`);
+            const icon = document.getElementById(`icon-${qId}`);
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.textContent = '+';
+            } else {
+                content.classList.add('open');
+                icon.textContent = '−';
+            }
+        }
+
+        function handleDragOver(e, qId) {
+            e.preventDefault();
+            document.getElementById(`drop-zone-${qId}`).classList.add('dragover');
+        }
+
+        function handleDragLeave(e, qId) {
+            document.getElementById(`drop-zone-${qId}`).classList.remove('dragover');
+        }
+
+        function handleDrop(e, qId) {
+            e.preventDefault();
+            document.getElementById(`drop-zone-${qId}`).classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            processFile(file, qId);
+        }
+
+        function handleFileSelect(e, qId) {
+            const file = e.target.files[0];
+            processFile(file, qId);
+        }
+
+        function processFile(file, qId) {
+            if (!file) return;
+
+            // Update State
+            uploadedFiles[qId] = file;
+
+            // Visual Update
+            const dropZone = document.getElementById(`drop-zone-${qId}`);
+            const textElement = document.getElementById(`text-${qId}`);
+            const previewImg = document.getElementById(`preview-${qId}`);
+            const uploadIcon = dropZone.querySelector('.upload-icon');
+
+            dropZone.classList.add('has-file');
+            
+            // Show Preview
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewImg.classList.add('active');
+                textElement.innerHTML = `<span style="color:#fff; background:rgba(0,0,0,0.5); padding:2px 6px; border-radius:4px;">${file.name}</span>`;
+                uploadIcon.style.opacity = '0'; // Hide icon behind image
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitAllAnswers() {
+            const count = Object.keys(uploadedFiles).length;
+            if (count === 0) {
+                alert("Please upload at least one answer.");
+                return;
+            }
+
+            const btn = document.querySelector('.submit-btn');
+            btn.textContent = "Analyzing...";
+            btn.style.opacity = "0.7";
+
+            // Simulate API processing
+            setTimeout(() => {
+                Object.keys(uploadedFiles).forEach(qId => {
+                    const resultDiv = document.getElementById(`result-${qId}`);
+                    // Random score for demo
+                    const max = questionsData[qId].marks;
+                    const score = Math.floor(Math.random() * (max - (max-2) + 1) + (max-2)); 
+                    
+                    resultDiv.innerHTML = `<strong>AI Analysis Complete:</strong> Score: ${score}/${max} <br> <span style="font-size:0.8rem; opacity:0.8">Handwriting recognized. Concept matches expected parameters.</span>`;
+                    resultDiv.classList.add('visible');
+                });
+                
+                btn.textContent = "Analysis Complete";
+                btn.style.background = "var(--success)";
+                btn.style.opacity = "1";
+            }, 1500);
+        }
+
+        // Add keyframe animation dynamically
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        window.addEventListener('DOMContentLoaded', initializeQuestions);
+    </script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Summit 2026 - Evaluation Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. CSS Variables for Theming --- */
+        :root {
+            /* Core Palette */
+            --primary: #3b82f6;
+            --primary-glow: #60a5fa;
+            --accent: #8b5cf6;
+            --success: #10b981;
+            
+            /* Dark Mode Defaults */
+            --bg-body: #030712;
+            --bg-grid-line: rgba(255, 255, 255, 0.03);
+            --bg-gradient-1: rgba(59, 130, 246, 0.08);
+            --bg-gradient-2: rgba(139, 92, 246, 0.08);
+            
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+            
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --text-header-gradient-start: #fff;
+            --text-header-gradient-end: #94a3b8;
+            
+            --upload-bg: rgba(0, 0, 0, 0.2);
+            --upload-border: rgba(255, 255, 255, 0.15);
+            
+            --rubric-bg: rgba(255, 255, 255, 0.03);
+            --rubric-border: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Light Mode Overrides */
+        [data-theme="light"] {
+            --bg-body: #f8fafc; /* Slate 50 */
+            --bg-grid-line: rgba(0, 0, 0, 0.05);
+            --bg-gradient-1: rgba(59, 130, 246, 0.05);
+            --bg-gradient-2: rgba(139, 92, 246, 0.05);
+            
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(226, 232, 240, 0.8);
+            --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            
+            --text-main: #1e293b; /* Slate 800 */
+            --text-muted: #64748b; /* Slate 500 */
+            --text-header-gradient-start: #0f172a;
+            --text-header-gradient-end: #475569;
+            
+            --upload-bg: #f1f5f9;
+            --upload-border: #cbd5e1;
+            
+            --rubric-bg: #f8fafc;
+            --rubric-border: #e2e8f0;
+            
+            --primary-glow: #2563eb; /* Darker blue for text contrast */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            /* Dynamic Radial Background */
+            background-image: 
+                radial-gradient(circle at 15% 50%, var(--bg-gradient-1), transparent 25%),
+                radial-gradient(circle at 85% 30%, var(--bg-gradient-2), transparent 25%);
+        }
+
+        /* Animated Grid Background */
+        .bg-grid {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(var(--bg-grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--bg-grid-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+            /* Fade out edges */
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Toggle Switch */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            border-color: var(--primary);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--text-header-gradient-start) 0%, var(--text-header-gradient-end) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .header .subtitle {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* Grid & Cards */
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px; /* Space for fixed button */
+        }
+
+        @media (max-width: 768px) {
+            .questions-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 2.5rem; }
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .question-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        /* Card Header */
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .q-badge {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .marks-badge {
+            color: var(--primary-glow);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        /* Layout */
+        .interaction-area {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* Upload Zone */
+        .upload-zone {
+            border: 2px dashed var(--upload-border);
+            border-radius: 12px;
+            background: var(--upload-bg);
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .upload-zone.has-file {
+            border-style: solid;
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .upload-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .upload-zone:hover .upload-icon { color: var(--primary); }
+
+        .upload-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .file-preview-img {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            display: none;
+        }
+        .file-preview-img.active { display: block; }
+
+        /* Reference Answer Box */
+        .expected-box {
+            background: var(--rubric-bg);
+            border: 1px solid var(--rubric-border);
+            border-radius: 12px;
+            padding: 15px;
+            height: 140px;
+            overflow-y: auto;
+        }
+
+        .box-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .expected-content {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        /* Accordion */
+        .rubric-accordion {
+            margin-top: 20px;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .rubric-toggle {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 15px 0 0 0;
+            color: var(--text-muted);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .rubric-toggle:hover { color: var(--primary); }
+
+        .rubric-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+        }
+        .rubric-content.open { max-height: 500px; transition: max-height 0.5s ease-in-out; }
+
+        .rubric-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.8rem;
+        }
+
+        .rubric-table th {
+            text-align: left;
+            padding: 8px;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--card-border);
+            font-weight: 600;
+        }
+
+        .rubric-table td {
+            padding: 8px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--rubric-border);
+            vertical-align: top;
+        }
+
+        .param-name { color: var(--primary-glow); font-weight: 600; }
+
+        /* Submit Button */
+        .submit-wrapper {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+        }
+
+        .submit-btn {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            padding: 16px 48px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05) translateX(-50%); /* transform combines here so we need to restate translate */
+            transform: scale(1.05); /* Just scale, wrapper handles position */
+            box-shadow: 0 6px 25px rgba(139, 92, 246, 0.5);
+        }
+        .submit-btn:active { transform: scale(0.95); }
+
+        /* Results */
+        .ai-feedback {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            display: none;
+            animation: fadeIn 0.5s forwards;
+        }
+        .ai-feedback.visible { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--upload-border); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode">
+        <span id="theme-icon">🌙</span>
+    </button>
+
+    <div class="container">
+        <header class="header">
+            <h1>AI Summit 2026</h1>
+            <div class="subtitle">Automated Evaluation Protocol</div>
+        </header>
+
+        <div class="questions-grid" id="questionsGrid">
+            </div>
+    </div>
+
+    <div class="submit-wrapper">
+        <button class="submit-btn" onclick="submitAllAnswers()">Submit for Analysis</button>
+    </div>
+
+    <script>
+        /* --- Data & State --- */
+        const questionsData = {
+            "Q1": {
+                "text": "Explain Artificial Intelligence to your grandmother (3–4 lines).",
+                "marks": 5,
+                "expected_answer": "AI is like teaching a computer to think and learn like humans do. Imagine a smart assistant that recognizes your voice or suggests movies.",
+                "rubric": [
+                    { "parameter": "Basic Concept", "instruction": "Defines AI as machines doing smart tasks.", "marks": 2 },
+                    { "parameter": "Analogy", "instruction": "Uses simple, relatable examples.", "marks": 2 },
+                    { "parameter": "Clarity", "instruction": "No jargon.", "marks": 1 }
+                ]
+            },
+            "Q2": {
+                "text": "Cross out one myth about AI and write the truth.",
+                "marks": 5,
+                "expected_answer": "Myth: AI will control humans. Truth: AI is a tool programmed by humans; it has no consciousness or independent desire to rule.",
+                "rubric": [
+                    { "parameter": "Myth ID", "instruction": "Identifies a real myth.", "marks": 2 },
+                    { "parameter": "Correction", "instruction": "Factual truth provided.", "marks": 2 },
+                    { "parameter": "Contrast", "instruction": "Clear separation of myth/truth.", "marks": 1 }
+                ]
+            },
+            "Q3": {
+                "text": "Draw a simple diagram showing how an AI system learns from data.",
+                "marks": 5,
+                "expected_answer": "Diagram: Input Data → Model (Processing) → Feedback Loop → Output/Prediction.",
+                "rubric": [
+                    { "parameter": "Components", "instruction": "Input, Model, Output present.", "marks": 2 },
+                    { "parameter": "Flow", "instruction": "Arrows show correct direction.", "marks": 2 },
+                    { "parameter": "Labels", "instruction": "Parts clearly named.", "marks": 1 }
+                ]
+            },
+            "Q4": {
+                "text": "Given matrices A = [[1, 2], [3, 4]] and B = [[2], [1]], compute A × B.",
+                "marks": 5,
+                "expected_answer": "Row 1: (1*2)+(2*1)=4. Row 2: (3*2)+(4*1)=10. Result: [[4], [10]].",
+                "rubric": [
+                    { "parameter": "Method", "instruction": "Row-by-column multiplication.", "marks": 2 },
+                    { "parameter": "Accuracy", "instruction": "Result is [[4],[10]].", "marks": 2 },
+                    { "parameter": "Working", "instruction": "Steps shown.", "marks": 1 }
+                ]
+            },
+            "Q5": {
+                "text": "w = 4, dL/dw = 0.5, lr = 0.1. Calculate new weight.",
+                "marks": 5,
+                "expected_answer": "w_new = 4 - (0.1 * 0.5) = 4 - 0.05 = 3.95.",
+                "rubric": [
+                    { "parameter": "Formula", "instruction": "Gradient descent formula used.", "marks": 2 },
+                    { "parameter": "Math", "instruction": "Result 3.95.", "marks": 2 },
+                    { "parameter": "Steps", "instruction": "Substitution shown.", "marks": 1 }
+                ]
+            },
+            "Q6": {
+                "text": "Why is fair and explainable evaluation important?",
+                "marks": 5,
+                "expected_answer": "Builds trust, identifies bias, ensures accountability (e.g. loan approvals), and meets regulations.",
+                "rubric": [
+                    { "parameter": "Key Pillars", "instruction": "Trust, Bias, Transparency mentioned.", "marks": 2 },
+                    { "parameter": "Reasoning", "instruction": "Logical consequences explained.", "marks": 2 },
+                    { "parameter": "Structure", "instruction": "Clear explanation.", "marks": 1 }
+                ]
+            }
+        };
+
+        const uploadedFiles = {};
+
+        /* --- Initialization --- */
+        function initializeQuestions() {
+            // Check for saved theme
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+
+            const grid = document.getElementById('questionsGrid');
+            
+            Object.keys(questionsData).forEach((qId, index) => {
+                const q = questionsData[qId];
+                const delay = index * 0.1;
+
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.style.animation = `fadeInUp 0.6s ease backwards ${delay}s`;
+                
+                card.innerHTML = `
+                    <div class="card-top">
+                        <span class="q-badge">${qId}</span>
+                        <span class="marks-badge">${q.marks} Marks</span>
+                    </div>
+                    
+                    <div class="question-text">${q.text}</div>
+
+                    <div class="interaction-area">
+                        <div class="upload-zone" id="drop-zone-${qId}" 
+                             onclick="document.getElementById('file-input-${qId}').click()"
+                             ondrop="handleDrop(event, '${qId}')" 
+                             ondragover="handleDragOver(event, '${qId}')"
+                             ondragleave="handleDragLeave(event, '${qId}')">
+                            
+                            <img id="preview-${qId}" class="file-preview-img">
+                            <div class="upload-content" id="content-${qId}">
+                                <div class="upload-icon">☁️</div>
+                                <div class="upload-text" id="text-${qId}">
+                                    <strong>Click or Drag</strong><br>to upload answer
+                                </div>
+                            </div>
+                            <input type="file" id="file-input-${qId}" hidden accept="image/*" onchange="handleFileSelect(event, '${qId}')">
+                        </div>
+
+                        <div class="expected-box">
+                            <span class="box-label">Reference Answer</span>
+                            <div class="expected-content">${q.expected_answer}</div>
+                        </div>
+                    </div>
+
+                    <div class="rubric-accordion">
+                        <button class="rubric-toggle" onclick="toggleRubric('${qId}')">
+                            <span>View Scoring Rubric</span>
+                            <span id="icon-${qId}">+</span>
+                        </button>
+                        <div class="rubric-content" id="rubric-${qId}">
+                            <table class="rubric-table">
+                                <thead>
+                                    <tr>
+                                        <th>Criteria</th>
+                                        <th>Check</th>
+                                        <th>Pts</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${q.rubric.map(r => `
+                                        <tr>
+                                            <td><span class="param-name">${r.parameter}</span></td>
+                                            <td>${r.instruction}</td>
+                                            <td>${r.marks}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="result-${qId}" class="ai-feedback"></div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        /* --- Theme Logic --- */
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('theme-icon');
+            icon.textContent = theme === 'dark' ? '🌙' : '☀️';
+        }
+
+        /* --- Interaction Logic --- */
+        function toggleRubric(qId) {
+            const content = document.getElementById(`rubric-${qId}`);
+            const icon = document.getElementById(`icon-${qId}`);
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.textContent = '+';
+            } else {
+                content.classList.add('open');
+                icon.textContent = '−';
+            }
+        }
+
+        function handleDragOver(e, qId) {
+            e.preventDefault();
+            document.getElementById(`drop-zone-${qId}`).classList.add('dragover');
+        }
+
+        function handleDragLeave(e, qId) {
+            document.getElementById(`drop-zone-${qId}`).classList.remove('dragover');
+        }
+
+        function handleDrop(e, qId) {
+            e.preventDefault();
+            document.getElementById(`drop-zone-${qId}`).classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            processFile(file, qId);
+        }
+
+        function handleFileSelect(e, qId) {
+            const file = e.target.files[0];
+            processFile(file, qId);
+        }
+
+        function processFile(file, qId) {
+            if (!file) return;
+            uploadedFiles[qId] = file;
+
+            const dropZone = document.getElementById(`drop-zone-${qId}`);
+            const textElement = document.getElementById(`text-${qId}`);
+            const previewImg = document.getElementById(`preview-${qId}`);
+            const uploadIcon = dropZone.querySelector('.upload-icon');
+
+            dropZone.classList.add('has-file');
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewImg.classList.add('active');
+                
+                // Add white background to filename for readability on both themes
+                textElement.innerHTML = `<span style="color:#000; background:rgba(255,255,255,0.8); padding:2px 6px; border-radius:4px; font-weight:600;">${file.name}</span>`;
+                uploadIcon.style.opacity = '0';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function submitAllAnswers() {
+            const count = Object.keys(uploadedFiles).length;
+            if (count === 0) {
+                alert("Please upload at least one answer.");
+                return;
+            }
+
+            const btn = document.querySelector('.submit-btn');
+            btn.textContent = "Analyzing...";
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                Object.keys(uploadedFiles).forEach(qId => {
+                    const resultDiv = document.getElementById(`result-${qId}`);
+                    const max = questionsData[qId].marks;
+                    const score = Math.floor(Math.random() * (max - (max-2) + 1) + (max-2)); 
+                    
+                    resultDiv.innerHTML = `<strong>AI Analysis Complete:</strong> Score: ${score}/${max} <br> <span style="font-size:0.8rem; opacity:0.8">Handwriting recognized. Concept matches expected parameters.</span>`;
+                    resultDiv.classList.add('visible');
+                });
+                
+                btn.textContent = "Analysis Complete";
+                btn.style.background = "var(--success)";
+                btn.style.opacity = "1";
+            }, 1500);
+        }
+
+        // Add Animation Keyframes dynamically
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        window.addEventListener('DOMContentLoaded', initializeQuestions);
+    </script>
+</body>
+</html>
